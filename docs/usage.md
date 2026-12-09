@@ -58,6 +58,8 @@ charge quand elle est pertinente.
 | `react-ui` | conventions React (fetch dans `api.js`, `VITE_API_URL`, a11y) | reviewer, `/implement` |
 | `local-deploy` | déploiement docker compose **même host** + rollback | deployer (mode `local`) |
 | `docker-deploy` | build+push GHCR → GitHub Actions → VM | deployer (mode `remote`) |
+| `local-run` | déploiement `dev` local **sans Docker** (API `:8100`, UI `:5180`) + `configure_sdlc.py` qui branche le projet sur le SDLC | deployer du loop SDLC (`sdlc deploy-target … --env dev`) |
+| `recette-ui-todo` | recette UI de « N restante(s) » dans Edge/Chrome, **sans MCP Playwright** (`ui_recette.mjs`) | recetteur du loop SDLC, avec `recette-ui` du moteur |
 
 **Coupler agent + skills** : `reviewer` + (`python-api`, `react-ui`) = sa grille de revue ; `deployer` +
 `local-deploy`/`docker-deploy` = sa procédure. Améliore la skill → tous les agents en profitent.

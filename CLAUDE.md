@@ -31,7 +31,8 @@ Orchestré par `docker-compose.yml`. Contrat d'API et structure détaillés dans
 - **Commands** ([`.claude/commands/`](.claude/commands/)) : `/scope` → `/spec` → `/implement` → `/test`.
 - **Agents** ([`.claude/agents/`](.claude/agents/)) : `reviewer` (lecture seule), `tester` (Playwright),
   `deployer` (**mode `local`/`remote` donné à l'appel** → charge la skill correspondante).
-- **Skills** ([`.claude/skills/`](.claude/skills/)) : `python-api`, `react-ui`, `local-deploy`, `docker-deploy`.
+- **Skills** ([`.claude/skills/`](.claude/skills/)) : `python-api`, `react-ui`, `local-deploy`, `docker-deploy`,
+  `local-run` (déploiement local **sans Docker**, pour le loop SDLC), `recette-ui-todo` (recette UI sans MCP, via le navigateur installé).
 - **MCP** ([`.mcp.json`](.mcp.json)) : `playwright` (recette UI), `github` (PR/CI).
 - **Hooks** ([`.claude/hooks/`](.claude/hooks/)) : bloquent push `main` et exposition de secrets.
 - **Rules** ([`.claude/rules/`](.claude/rules/)) : conventions **auto-découvertes** — toujours actives
