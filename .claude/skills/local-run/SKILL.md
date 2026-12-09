@@ -9,6 +9,30 @@ L'environnement `dev` est fait de **deux processus** lancés depuis le code de l
 l'environnement** (API `:8100`, UI `:5180`) et avec **sa propre base SQLite**. Un lancement manuel du développeur
 (`uvicorn` sur `:8000`, `npm run dev` sur `:5173`) n'est jamais touché.
 
+## Mise en route, pour quelqu'un qui vient d'installer le SDLC
+
+Prérequis : le moteur `sdlc` installé (`sdlc --version` répond), Python 3.11+, Node, et Edge ou Chrome pour la recette UI.
+Trois commandes, dans Git Bash, une seule fois :
+
+```bash
+# 1. le dépôt data du projet (tickets, specs, config) : à côté du dépôt de code, le préfixe est libre
+sdlc init-project TRAIN --path ../harry-claude-training-sample-sdlc-local --repos harry-claude-training-sample
+
+# 2. brancher les skills sur le SDLC : remplit sdlc.config.json (reposRoot, deploy, recette), rien à éditer à la main
+python3 .claude/skills/local-run/scripts/configure_sdlc.py --data ../harry-claude-training-sample-sdlc-local
+
+# 3. pour la recette UI : le paquet playwright-core (8 Mo, aucun navigateur téléchargé)
+(cd .claude/skills/recette-ui-todo/scripts && npm ci)
+```
+
+Vérification : `sdlc --project TRAIN deploy-target harry-claude-training-sample --env dev` doit rendre
+`"skill": "local-run"`. Si `configure_sdlc.py` signale un conflit, c'est qu'une valeur différente est déjà dans le
+manifest : il n'écrase rien sans `--force`, et garde une copie `sdlc.config.json.bak`.
+
+Le script **sait où est le dépôt de code** (c'est celui où il se trouve) : il n'y a ni chemin ni nom à lui donner.
+Les skills doivent être présents dans la branche d'où partent les stories : tant qu'ils ne sont pas sur `main`,
+crée le worktree avec `sdlc worktree <STORY> --branch feat/<STORY> --base <la branche qui les contient>`.
+
 ## Obtenir la cible — jamais en dur
 
 ```bash
