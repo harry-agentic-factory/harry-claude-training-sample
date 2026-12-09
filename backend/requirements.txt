@@ -1,5 +1,9 @@
-fastapi==0.115.6
-uvicorn[standard]==0.34.0
-pydantic==2.10.4
-httpx==0.28.1
-pytest==8.3.4
+# Floors, not nails. pydantic is the only compiled package pinned here, and an exact pin stops the
+# install on any Python newer than the wheels of that release: pydantic-core 2.27.2 (the one of
+# pydantic 2.10.4) ships wheels up to cp313 only, so Python 3.14+ builds it from source and asks for
+# a Rust toolchain. The compiled extras of uvicorn[standard] are already declared with `>=`.
+fastapi>=0.115,<1
+uvicorn[standard]>=0.34,<1
+pydantic>=2.10,<3
+httpx>=0.28,<1
+pytest>=8.3,<9
