@@ -1,0 +1,8 @@
+{
+  "name": "recette-ui-todo-scripts",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "playwright-core": "^1.65.2"
+  }
+}
