@@ -19,6 +19,7 @@ skills, hooks, MCP). L'app est minimale **exprès** — l'intérêt est la méth
 | [docs/usage.md](docs/usage.md) | **Comment marchent et comment lancer** les commands, agents, skills, MCP, hooks |
 | [docs/features/](docs/features/) | Features cadrées (`/scope` + `/spec`) — ex. `filtre-taches.md` |
 | [docs/formation-prerequis.md](docs/formation-prerequis.md) | Checklist d'installation à envoyer aux stagiaires avant la formation (`/formation`) |
+| [docs/installation-sdlc.md](docs/installation-sdlc.md) | **Installer le SDLC** (moteur `sdlc`) et brancher cette app : commandes à dérouler, dépannage |
 
 ## Architecture (résumé)
 
